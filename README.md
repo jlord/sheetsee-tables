@@ -6,6 +6,14 @@ Sheetsee,js uses this module to make tables. With this module you can create tab
 
 You'll need a placeholder `<div>` in your html, a `<script>` with a [Mustache.js](https://mustache.github.io) template and a `<script>` that tells Sheetsee to build the table.
 
+## Quick start (step by step)
+
+1. Shape your data as an array of flat objects, e.g. `[{"City": "Sarajevo", "Place Name": "Baščaršija", "Year": "1462"}]`.
+2. Add an empty placeholder `<div id="siteTable"></div>` and, if you want search, an `<input id="siteTableFilter">` plus `<a href="#" class="clear">Clear</a>` (note: the class is `clear`, without a dot).
+3. Add a Mustache template whose `id` is the placeholder id + `_template` (here `siteTable_template`), with `tHeader` classes on sortable headers.
+4. Call `Sheetsee.makeTable({data, pagination: 10, tableDiv: "#siteTable", filterDiv: "#siteTableFilter"})` on `DOMContentLoaded`, plus `Sheetsee.initiateTableFilter(tableOptions)` if you added search.
+5. Try it locally: `npm install`, then `npm run bfy` to build `test/sheetsee.js` and open `test/index.html` in a browser (see `test/qa.md` for the click-through checklist).
+
 ## Your HTML Placeholder
 
 This is as simple as an empty `<div>` with an `id`.
@@ -85,7 +93,7 @@ If you want to have an input to allow users to search/filter the data in the tab
 
 ```javascript
 <input id="tableFilter" type="text" placeholder="filter by.."></input>
-<a href="#" class=".clear">Clear</a>
+<a href="#" class="clear">Clear</a>
 ```
 
 Then you'll pass your `tableOptions` object into this method:
@@ -99,14 +107,14 @@ Sheetsee.initiateTableFilter(tableOptions)
 _HTML_
 
 ```HTML
-<input id="siteTableFilter" type="text"></input><a href="#" class=".clear">Clear</a>
+<input id="siteTableFilter" type="text"></input><a href="#" class="clear">Clear</a>
 <div id="siteTable"></div>
 ```
 
 _Template_
 
 ```JavaScript
-<script id="tableTemplate" type="text/html">
+<script id="siteTable_template" type="text/html">
     <table>
     <tr><th class="tHeader">City</th><th class="tHeader">Place Name</th><th class="tHeader">Year</th><th class="tHeader">Image</th></tr>
       {{#rows}}
@@ -134,5 +142,5 @@ _JavaScript_
 </script>
 ```
 
-_[View Demo](http://jlord.us/sheetsee.js/demos/demo-table.html)_
-_[Visit Site](http://jlord.us/sheetsee.js)_
+_Try the local demo: run `npm run bfy`, then open `test/index.html` in a browser (checklist in `test/qa.md`)._
+_The old hosted demo/site links are retired; this repo's live example is `test/index.html`._
