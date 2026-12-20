@@ -84,8 +84,8 @@ _CSS_
 If you want to have an input to allow users to search/filter the data in the table, you'll add an input to your HTML. Give it an id and if you want add placeholder text. You'll also need to add a 'clear' button using the `.clear` CSS class.
 
 ```javascript
-<input id="tableFilter" type="text" placeholder="filter by.."></input>
-<a href="#" class=".clear">Clear</a>
+<input id="tableFilter" type="text" placeholder="filter by..">
+<a href="#" class="clear">Clear</a>
 ```
 
 Then you'll pass your `tableOptions` object into this method:
@@ -99,7 +99,7 @@ Sheetsee.initiateTableFilter(tableOptions)
 _HTML_
 
 ```HTML
-<input id="siteTableFilter" type="text"></input><a href="#" class=".clear">Clear</a>
+<input id="siteTableFilter" type="text"><a href="#" class="clear">Clear</a>
 <div id="siteTable"></div>
 ```
 
@@ -126,7 +126,7 @@ _JavaScript_
       "pagination": 10,
       "tableDiv": "#siteTable",
       "filterDiv": "#siteTableFilter",
-      "templateID": "siteTable_template"
+      "templateID": "tableTemplate"
     }
     Sheetsee.makeTable(tableOptions)
     Sheetsee.initiateTableFilter(tableOptions)
@@ -134,5 +134,4 @@ _JavaScript_
 </script>
 ```
 
-_[View Demo](http://jlord.us/sheetsee.js/demos/demo-table.html)_
-_[Visit Site](http://jlord.us/sheetsee.js)_
+The old hosted example page is offline. Run the local example instead - it is verified working: see [docs/MANUAL.md](docs/MANUAL.md).
